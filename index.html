@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封靈錄 · 무너진 봉령소</title>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1c1712;--paper:#e8dcc2;--paper2:#f2e9d3;--red:#a3262a;--blue:#1f4e5f;--c:#a3262a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nanum Myeongjo','Noto Serif KR',serif;background:var(--paper);color:var(--ink);line-height:1.85;word-break:keep-all}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.4;mix-blend-mode:multiply;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8 .04' numOctaves='4'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.frame{position:fixed;inset:12px;border:1px solid var(--ink);z-index:5;pointer-events:none}
+.frame:after{content:"";position:absolute;inset:5px;border:1px solid var(--ink);opacity:.6}
+
+/* 대문 */
+.gate{position:fixed;inset:0;z-index:50;background:#120d0b;perspective:1800px;overflow:hidden;transition:opacity .8s 2.4s}
+.gate.open{opacity:0;pointer-events:none}
+.door{position:absolute;top:0;width:50%;height:100%;transition:transform 2.8s cubic-bezier(.7,0,.25,1);
+background:linear-gradient(90deg,transparent 48%,#1d100a 49% 51%,transparent 52%) 0 0/80px 100%,linear-gradient(#1d100a 2px,transparent 2px) 0 0/100% 80px,linear-gradient(#5b3620,#40240f);
+box-shadow:inset 0 0 0 14px #2a170c,inset 0 0 0 16px #8a6a3a,inset 0 0 80px #000}
+.dl{left:0;transform-origin:left}.dr{right:0;transform-origin:right}
+.door:after{content:"";position:absolute;top:50%;width:64px;height:64px;margin-top:-32px;border-radius:50%;border:6px solid #8a6a3a;background:#241309}
+.dl:after{right:30px}.dr:after{left:30px}
+.gate.open .dl{transform:rotateY(-110deg)}.gate.open .dr{transform:rotateY(110deg)}
+.gt{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:34px;color:#e8dcc2;transition:opacity .5s}
+.gate.open .gt{opacity:0}
+.gt h1{writing-mode:vertical-rl;font-size:clamp(60px,12vw,110px);letter-spacing:.15em;font-weight:800}
+.gt p{writing-mode:vertical-rl;letter-spacing:.4em;font-size:18px}
+#enter{width:70px;height:70px;background:var(--red);color:#f6ecd6;border:3px double #f6ecd6;font:800 20px/1.2 inherit;font-family:inherit;cursor:pointer;writing-mode:vertical-rl;letter-spacing:.2em;box-shadow:0 0 0 3px var(--red)}
+
+/* 본문 */
+main{position:relative;z-index:2;max-width:1040px;margin:0 auto;padding:0 28px 80px}
+header{display:flex;justify-content:center;align-items:flex-start;gap:26px;padding:70px 0 20px;height:480px}
+header h1{writing-mode:vertical-rl;font-size:clamp(78px,16vw,150px);font-weight:800;letter-spacing:.1em;line-height:1}
+header .s{writing-mode:vertical-rl;font-size:18px;letter-spacing:.5em;border-left:1px solid var(--ink);padding-left:16px;margin-top:20px}
+header .y{writing-mode:vertical-rl;font-size:14px;letter-spacing:.4em;color:var(--red);margin-top:6px}
+nav{display:flex;justify-content:center;gap:34px;margin:10px 0 40px;border-block:1px solid var(--ink);padding:10px 0;position:sticky;top:18px;background:var(--paper);z-index:6}
+nav button{font:inherit;font-size:17px;letter-spacing:.3em;background:none;border:0;cursor:pointer;color:var(--ink);padding:2px 4px;border-bottom:3px solid transparent}
+nav button.a{border-color:var(--red);color:var(--red);font-weight:800}
+.sec{display:none}.sec.a{display:block;animation:fi .8s}
+@keyframes fi{from{opacity:0}}
+h2{text-align:center;font-size:28px;letter-spacing:.4em;margin-bottom:28px}
+h2 span{display:inline-block;background:var(--red);color:#f6ecd6;font-size:15px;padding:2px 6px;margin-right:14px;letter-spacing:0;vertical-align:middle}
+
+/* 세계관 */
+.lore{max-width:640px;margin:0 auto;font-size:17.5px}
+.lore p{margin-bottom:1.4em;text-align:center}
+.lore em{font-style:normal;color:var(--red);font-weight:800}
+.lore .big{font-size:23px;font-weight:800}
+
+/* 지도 */
+.mapw{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start}
+.map{border:1px solid var(--ink);padding:8px;background:#ddcfae;position:relative}
+.map svg{width:100%;display:block}
+.pin{cursor:pointer}.pin rect{fill:var(--red);stroke:#f6ecd6;stroke-width:1.5;transition:.25s}
+.pin:hover rect{transform:scale(1.12);transform-box:fill-box;transform-origin:center}
+.pin text{font-family:inherit}
+.ring{fill:none;stroke:var(--red);stroke-width:2.5;stroke-dasharray:170;stroke-dashoffset:170;animation:dr 1s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.scroll{border-left:1px solid var(--ink);border-right:1px solid var(--ink);background:var(--paper2);padding:30px 22px;text-align:center;position:sticky;top:90px;min-height:320px;
+border-top:10px solid #3b2415;border-bottom:10px solid #3b2415}
+.scroll .hj{font-size:64px;font-weight:800;color:var(--red);line-height:1.1}
+.scroll h4{font-size:26px;letter-spacing:.3em;margin:6px 0}
+.scroll .sub{font-size:14px;color:var(--blue);letter-spacing:.1em;border-block:1px solid var(--ink);padding:4px 0;margin:10px 0 16px}
+.scroll p{font-size:15.5px}
+@media(max-width:800px){.mapw{grid-template-columns:1fr}.scroll{position:static}}
+
+/* 퇴마사 */
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
+.ch{cursor:pointer;background:var(--paper2);border:1px solid var(--ink);padding:8px;transition:.3s;position:relative}
+.ch:before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--c)}
+.ch:hover{transform:translateY(-6px);box-shadow:0 12px 18px #0003}
+.ch img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;margin-top:6px;border:1px solid var(--ink)}
+.ch b{display:block;font-size:20px;letter-spacing:.3em;margin-top:8px;text-align:center}
+.ch span{display:block;text-align:center;font-size:13px;color:#6b5d48}
+dialog{margin:auto;border:2px solid var(--ink);background:var(--paper2);color:var(--ink);padding:22px;max-width:620px;width:92%;font-family:inherit}
+dialog::backdrop{background:#000a}
+.dg{display:grid;grid-template-columns:200px 1fr;gap:22px}
+.dg img{width:100%;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--ink)}
+.dg h4{font-size:30px;letter-spacing:.3em;border-bottom:2px solid var(--c);padding-bottom:4px;margin-bottom:10px}
+.dg div div{display:grid;grid-template-columns:50px 1fr;font-size:15px;padding:4px 0;border-bottom:1px dashed #0003}
+.dg div div b{color:var(--c)}
+.dg .q{margin-top:12px;font-style:italic;font-size:16px}
+#x{float:right;font:inherit;font-size:22px;background:none;border:0;cursor:pointer}
+@media(max-width:560px){.dg{grid-template-columns:1fr}}
+
+/* 등급 */
+.tr{max-width:640px;margin:0 auto}
+.tr div{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid #0004}
+.tr i{font-style:normal;width:56px;height:56px;display:grid;place-items:center;background:var(--red);color:#f6ecd6;font-size:26px;font-weight:800;border:3px double #f6ecd6;box-shadow:0 0 0 2px var(--red)}
+.tr b{font-size:19px;letter-spacing:.15em}.tr p{font-size:15px}
+footer{text-align:center;margin-top:70px;font-size:13px;letter-spacing:.4em;color:#6b5d48}
+</style></head><body>
+<div class="frame"></div>
+
+<div class="gate" id="gate">
+ <div class="door dl"></div><div class="door dr"></div>
+ <div class="gt"><p>무너진 봉령소</p><h1>封靈錄</h1><button id="enter">入場</button></div>
+</div>
+
+<main>
+<header><div class="y">顯宗十一年 · 一六七〇</div><h1>封靈錄</h1><div class="s">무너진 봉령소</div></header>
+<nav id="nav"><button class="a" data-t="w">世界</button><button data-t="m">八道</button><button data-t="c">退魔</button><button data-t="t">鬼靈</button></nav>
+
+<section class="sec a" id="w"><h2><span>一</span>세계관</h2>
+<div class="lore">
+<p class="big">현종 11년, 1670년.<br>조선 팔도에 전례 없는 재앙이 닥쳤다.</p>
+<p>경신대기근과 역병으로 고을마다 시신이 쌓이고,<br>밤이면 죽은 자가 문을 두드렸다.</p>
+<p>그 모든 재앙의 근원은 귀령을 가두어 둔 <em>봉령소(封靈所)</em>.<br>봉령소가 무너지자 귀물들은 팔도로 흩어졌다.</p>
+<p>왕세자 <em>{{user}}</em>는 귀신을 보는 영매의 몸.<br>귀령들은 세자의 몸을 노린다.</p>
+<p>왕은 여덟 명의 퇴마사를 불러<br>세자를 지키고, 봉령소 붕괴의 진상을 밝히라 명했다.</p>
+</div></section>
+
+<section class="sec" id="m"><h2><span>二</span>팔도 고을</h2>
+<div class="mapw">
+ <div class="map"><svg id="svg" viewBox="0 0 450 580">
+  <defs>
+   <filter id="rough"><feTurbulence baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter>
+   <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff"/></linearGradient>
+   <mask id="mk"><rect width="450" height="580" fill="url(#fd)"/></mask>
+  </defs>
+  <g mask="url(#mk)"><g filter="url(#rough)">
+   <path id="land" fill="#d6c59d" stroke="#1c1712" stroke-width="1.8" stroke-linejoin="round"/>
+   <ellipse cx="178" cy="548" rx="28" ry="10" fill="#d6c59d" stroke="#1c1712" stroke-width="1.6"/>
+   <path id="rv" fill="none" stroke="#3f6372" stroke-width="1.4" opacity=".75"/>
+   <path id="mt" fill="none" stroke="#1c1712" stroke-width="1.3" opacity=".6"/>
+  </g></g>
+  <g font-size="13" fill="#4b3f2f" letter-spacing="4"><text x="396" y="150" writing-mode="tb">東　海</text><text x="26" y="290" writing-mode="tb">西　海</text><text x="260" y="560">南　海</text></g>
+  <text x="20" y="30" font-size="22" font-weight="800">北 ↑</text>
+  <g id="pins"></g>
+ </svg></div>
+ <div class="scroll" id="sc"><div class="hj">?</div><h4>팔도 지도</h4><div class="sub">고을을 눌러 보세요</div><p>붉은 인장을 누르면<br>그 고을의 이야기가 펼쳐집니다.</p></div>
+</div></section>
+
+<section class="sec" id="c"><h2><span>三</span>여덟 퇴마사</h2><div class="cg" id="cg"></div></section>
+
+<section class="sec" id="t"><h2><span>四</span>귀령 등급</h2>
+<div class="tr">
+<div><i>一</i><span><b>잡귀(雜鬼)</b><p>떠도는 혼백. 부적과 주술로 물리칠 수 있다.</p></span></div>
+<div><i>二</i><span><b>악귀(惡鬼)</b><p>산 자를 홀리고 해친다. 퇴마사 한두 명이면 제압한다.</p></span></div>
+<div><i>三</i><span><b>흉귀(凶鬼)</b><p>사람을 흉내 내며 마을 하나를 공포에 빠뜨린다. 봉령청 퇴마조가 출동한다.</p></span></div>
+<div><i>四</i><span><b>대귀(大鬼)</b><p>오래 산 요괴, 강력한 원귀. 왕명으로 정예가 출동한다.</p></span></div>
+<div><i>五</i><span><b>재앙(災殃)</b><p>감히 범접하기 어려운 최상위 귀령. 한 고을을 멸하거나 여러 지역에 재…</p></span></div>
+</div></section>
+<footer>封靈錄</footer>
+</main>
+
+<dialog id="dlg"><button id="x">✕</button><div class="dg" id="dgc"></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+
+/* 대문 */
+$('#enter').onclick=()=>{$('#gate').classList.add('open');setTimeout(()=>$('#gate').remove(),3400)};
+
+/* 탭 */
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ document.querySelectorAll('nav button,.sec').forEach(x=>x.classList.remove('a'));
+ b.classList.add('a');$('#'+b.dataset.t).classList.add('a')};
+
+/* 지도: 부드러운 해안선 (Catmull-Rom → Bezier) */
+function sm(p){let d=`M${p[0][0]} ${p[0][1]}`;
+ for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;
+  d+=`C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d}
+const coast=[[252,60],[252,144],[308,187],[343,230],[364,266],[378,310],[378,360],[378,389],[357,418],[322,432],[280,439],[245,454],[210,482],[175,468],[161,439],[168,396],[175,360],[154,317],[168,295],[175,252],[147,238],[119,216],[84,173],[91,108],[49,86],[44,60]];
+$('#land').setAttribute('d',sm(coast)+'Z');
+$('#rv').setAttribute('d','M300 262C265 258 232 252 178 254M326 290C312 330 322 372 312 420M250 350C228 345 190 338 160 318');
+$('#mt').setAttribute('d',[[270,180],[300,215],[320,260],[335,300],[345,340],[340,380],[262,400]].map(([x,y])=>`M${x-9} ${y+6}L${x} ${y-8}L${x+9} ${y+6}`).join(''));
+
+/* 고을 */
+const G=[
+['漢','한양',208,247,'왕도와 궁궐 주변','세자의 기척을 노린 귀령들이 도성으로 몰려드는 위태로운 중심지.'],
+['開','개성',178,218,'폐허가 된 옛 도읍','대기근으로 적막해진 상단 거리. 밤이면 죽은 상인들의 웃음소리가 안개 속에 들린다.'],
+['江','강릉',332,236,'태백산맥과 동해','무너진 봉령소 터와 가까워 산중 요괴가 가장 먼저 흘러든 관동의 거점.'],
+['全','전주',220,370,'메마른 곡창지대','역병으로 시신이 쌓인 텅 빈 마을과 원한이 사무친 강가.'],
+['安','안동',331,319,'대숲과 양반가의 폐가','사당과 서고에 잠들었던 봉인 고서가 풀려 음산한 기운이 감돈다.'],
+['晋','진주',287,419,'남강과 절벽 성곽','전란의 한이 서린 강물 위로 밤마다 붉은 도깨비불이 피어오른다.']];
+function pins(sel){
+ $('#pins').innerHTML=G.map((g,i)=>`<g class="pin" data-i="${i}" transform="translate(${g[2]} ${g[3]})">
+  ${i===sel?'<circle class="ring" r="27"/>':''}<rect x="-15" y="-15" width="30" height="30" rx="2"/>
+  <text y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#f6ecd6">${g[0]}</text>
+  <text y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#1c1712">${g[1]}</text></g>`).join('')}
+pins(-1);
+$('#pins').onclick=e=>{const p=e.target.closest('.pin');if(!p)return;const i=+p.dataset.i,g=G[i];pins(i);
+ $('#sc').innerHTML=`<div class="hj">${g[0]}</div><h4>${g[1]}</h4><div class="sub">${g[4]}</div><p>${g[5]}</p>`};
+
+/* 퇴마사 */
+const C=[
+['서윤화','수장 · 24세 · 171cm','장검 「적월」','영검 · 귀령참','과묵하고 냉철한, 일행의 중심.','#a3262a'],
+['한채령','책사 · 23세 · 168cm','철선 「청명」','영맥 분석 · 진법 해독','이성적이고 빈틈없는 지성파.','#1f4e5f'],
+['이소연','치유 · 22세 · 161cm','영침 「회생침」','영맥 안정 · 기운 회복','조용하고 헌신적인 치유사.','#3f7d5a'],
+['송매화','환술 · 25세 · 166cm','영방울 「몽령」','환각 · 감각 교란','속을 알 수 없는 능글맞은 환술사.','#6b4a8a'],
+['윤서진','봉인술사 · 21세 · 165cm','봉령필 「청묵」','결계 · 귀물 봉인','엄격하고 깐깐한 원칙주의자.','#3f6fa0'],
+['단아','추적자 · 19세 · 156cm','장도 「흑월」','영흔 감지 · 귀물 추적','말수 적고 예민한 관찰자.','#463a6e'],
+['강무영','선봉 · 24세 · 174cm','장창 「벽뢰」','영력 강화 · 전열 돌파','나른하지만 뒤끝 없는 선봉.','#2f7f7a'],
+['백설아','저주술사 · 20세 · 159cm','영침 · 붉은 실 「혈사」','저주 역추적 · 영력 약화','염세적이고 냉소적인 천재.','#8a1f2e']];
+$('#cg').innerHTML=C.map((c,i)=>`<div class="ch" data-i="${i}" style="--c:${c[5]}"><img src="img/${i+1}.jpg" alt="${c[0]}"><b>${c[0]}</b><span>${c[1].split(' · ')[0]}</span></div>`).join('');
+$('#cg').onclick=e=>{const h=e.target.closest('.ch');if(!h)return;const i=+h.dataset.i,c=C[i];
+ $('#dgc').style.setProperty('--c',c[5]);
+ $('#dgc').innerHTML=`<img src="img/${i+1}.jpg"><div><h4>${c[0]}</h4>
+ <div><b>신분</b><span>${c[1]}</span></div><div><b>무기</b><span>${c[2]}</span></div><div><b>능력</b><span>${c[3]}</span></div>
+ <p class="q">“${c[4]}”</p></div>`;$('#dlg').showModal()};
+$('#x').onclick=()=>$('#dlg').close();
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')e.target.close()};
+</script></body></html>
